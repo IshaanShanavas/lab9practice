@@ -1,12 +1,9 @@
 #!/bin/bash
-
 name="$1"
 num="$2"
 
 if [ "${#name}" -le 15 ] && [ "${#num}" -le 10 ]; then
-echo "PASS"
+    echo PASS
 else
-echo "el-FAIierL"
-
+    echo FAIL
 fi
-
