@@ -1,0 +1,24 @@
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  lab9-basic-test
+    runs-on: ubuntu-latest
+    steps:
+      - name: check out repo
+        uses: actions/checkout@v4
+      - name: make script executable
+        run: chmod +x ./validate_data.sh
+      - name: test
+        run: |
+OUTPUT=$ (bash validate-data.sh "ish" "123")
+echo "script: $OUTPUT"
+if [ "$OUTPUT" == "PASS" ]; then
+echo "Test Passed"
+#exit 0
+else
+echo "fialed"
+exit 1
+fi
